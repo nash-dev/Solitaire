@@ -2,6 +2,37 @@
 
   background-color: #00512C ;
 }
+
+.deal-deck{
+  height: 120px;
+  margin-bottom: 24px;
+
+}
+body {
+  /* Prevent the user selecting text in the example */
+  user-select: none;
+}
+
+#draggable {
+  text-align: center;
+  background: white;
+}
+
+.dropzone {
+  width: 120px;
+  height: 180px;
+  background: blueviolet;
+  margin: 10px;
+  padding: 10px;
+}
+
+.dropzone.dragover {
+  background-color: purple;
+}
+
+.dragging {
+  opacity: 0.5;
+}
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -266,7 +297,7 @@
 .flip-card-back{
 	background-color:#00512C ;
 	color: white ;
-	transform: rotateY(360deg);
+	transform: rotateY(-180deg);
   width: 150px;
 	height: 200px;
 }
