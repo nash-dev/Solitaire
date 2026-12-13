@@ -8,6 +8,7 @@ import { default as SoltaireLogo } from './assets/deck/Solitaire_logo.svg'
 import { dataFile } from './Deck_TS'
 
 // Test Table for Display Card Listing
+/*
 function CardDeckfor28CardDealtTable()
 {
   return (
@@ -27,14 +28,14 @@ function CardDeckfor28CardDealtTable()
 </div>
   );
 }
-
+*/
 
 function App() {
   const [nextCard, setCount] = useState(0)
   const sourceRef = useRef(null)
   //Declare deck into with 52objects in deck to be call Done in Deck_TS.tsx created an interface Deck with properties id, name and imgLink 
   //const id = dataFile.map(d => d.id)
-  const name = dataFile.map(de => de.name);
+  //const name = dataFile.map(de => de.name);
   const imageLink = dataFile.map(di => di.imgLink)
   const imageLinkAceSpades = () =>{
     const  imageL = imageLink.find(item => item.includes("A_Spades.svg"))
@@ -43,6 +44,7 @@ function App() {
   //----Sort into Shapes 13 per shape-----
   //Return all Hearts in a method to call for Storing in Solitaire batches of Shapes
   //Store the 4 shapes in the form to keep the cards clicked by the player
+  /*
   const HeartShapeCards = () =>{
     //const position = name.indexOf("2_Diamonds");
     const HeartShapeCard = imageLink.filter(item => item.includes("Hearts"))
@@ -64,7 +66,7 @@ function App() {
     //const position = name.indexOf("2_Diamonds");
     const ShapeCard = name.filter(item => item.includes("Clubs"))
     return ShapeCard
-  }
+  }*/
   //Button to Start New Game
   //const [start, SetStart] = useState(0);
   const [getSeconds, SetTime] = useState(0);
@@ -92,6 +94,7 @@ function App() {
     setCount(0);
   }
   //Sort into Black Colors so we can call for each alternative when dragging over columns
+  /*
   const GroupInBlackCards = () =>{
     const Spades = name.filter(item => item.includes("Spades"));
     const Clubs = name.filter(item => item.includes("Clubs"));
@@ -102,7 +105,7 @@ function App() {
     //const position = name.indexOf("2_Diamonds");
     const HeartShapeCard = name.filter(item => item.includes("Hearts"))
     return HeartShapeCard
-  }
+  }*/
   //Insert into shuffle method to. Most likely Math.random function to shuffle the pack
   const drawOneRandomNumberfrom1to53 = (min:number, max:number) =>{
     //const randomHeart = dataFile.map(item => item.imgLink.includes("Heart"));
