@@ -7,6 +7,28 @@ import './Deck_TS'
 import { default as SoltaireLogo } from './assets/deck/Solitaire_logo.svg'
 import { dataFile } from './Deck_TS'
 
+// Test Table for Display Card Listing
+function CardDeckfor28CardDealtTable()
+{
+  return (
+    <div className='counter'>
+  <table>
+  {
+  dataFile.map((card) =>
+    <tr>
+      <td>
+        <img  src=''></img>
+      </td>
+      <td>{card.imgLink}</td>
+    </tr>
+  )
+}
+  </table>
+</div>
+  );
+}
+
+
 function App() {
   const [nextCard, setCount] = useState(0)
   const sourceRef = useRef(null)
@@ -169,8 +191,9 @@ const handleDragover = (e:React.DragEvent<HTMLDivElement>) =>{
 }
 
 //const target = document.getElementById("drop-target");
-
+/*
   const draw28RandomNumbersfrom1to53NoDuplicates = (star:number[]) =>{
+    
     const min = 1;
     const max = 53;
     //const countDup = new Map<number,number>();
@@ -178,14 +201,22 @@ const handleDragover = (e:React.DragEvent<HTMLDivElement>) =>{
     for(let i=1; i<53;i++)
     {
       const returnRandomCard = Math.floor(Math.random() * (max -min) +min);
+      //const excludeDoubles = !star.includes(returnRandomCard)
       if(!star.includes(returnRandomCard))
       {
       star.push(returnRandomCard);
+      //const Deck28StarA = dataFile.map(item => item.id = star[i])
+      //const Deck28StarB = dataFile.map(item => item.id = returnRandomCard)
+      const Deck28StarC = star.map(item => item = returnRandomCard)
+      //console.log(Deck28StarA)// returns undefined 
+      //console.log(Deck28StarB)// return the same number per array of 52. then return 52 arrays
+      console.log(Deck28StarC)
       i++;
+      
       }
     }
     return [star] + ",";
-  }
+  }*/
 /*
   const calculatorRemainingCardsInDeckAfter28Draw =()=>{
 
@@ -210,7 +241,7 @@ const handleDragover = (e:React.DragEvent<HTMLDivElement>) =>{
     }
     return -1;
   }*/
-  const draw28 = draw28RandomNumbersfrom1to53NoDuplicates([]);
+  //const draw28 = draw28RandomNumbersfrom1to53NoDuplicates([]);
   //const resultId28 = dataFile.find(d => d.imgLink === draw28)
 
   //Sort into Numbers Method so the App knows order to collect card from Ace to King
@@ -272,8 +303,7 @@ const handleClicktoPositionShape = () => {
         <div>
           <h1 >Solitaire Card Game In Production</h1>
           
-          {draw28}
-        <p>LINE TO USE AS REFERENCE  {draw28RandomNumbersfrom1to53NoDuplicates([])}</p>
+
         <table>
         <div className="dropzone">
           <div ref={sourceRef} onDragStart={handleDragStart} id="draggable" draggable="true">Drag Me</div>
@@ -334,25 +364,13 @@ const handleClicktoPositionShape = () => {
         <br></br>
         <br></br>
         <br></br>
-            <ul> {draw1} {handledrawTwo()} Deal Full Deck to Table
+            <ul> 
 
 
-            {dataFile.map(df =>(
-            <li className='deal-deck' key={df.id}>
-              <img width="120px"src={df.imgLink}/>
-            </li>
-            ))}
+
           </ul>
         <table>
-            <thead></thead>
-          <th>All Hearts{HeartShapeCards()}</th>
-          <tbody>
-          <tr>All Spades{SpadeShapeCards()}</tr>
-          <tr>All Diamonds{DiamondsShapeCards()}</tr>
-          <tr>All Clubs{ClubsShapeCards()}</tr>
-          <tr>All Black Cards{GroupInBlackCards()}</tr>
-          <tr>All Red Cards{GroupInRedCards()}</tr>
-          </tbody>
+
 
         </table>
         {secondDis}
